@@ -32,11 +32,11 @@ On startup you will be asked for:
 
 Player colors are assigned as follows:
 
-| Players | Colors                     |
-|---------|----------------------------|
+| Players | Colors                            |
+|---------|-----------------------------------|
 | 2       | Red, Yellow (opposite each other) |
-| 3       | Red, Green, Yellow         |
-| 4       | Red, Green, Yellow, Blue   |
+| 3       | Red, Green, Yellow                |
+| 4       | Red, Green, Yellow, Blue          |
 
 Human players always take the first seats, and computer players take the remaining ones.
 
@@ -51,7 +51,7 @@ Human players always take the first seats, and computer players take the remaini
 - **Leaving the yard:** You need a **6** to bring a piece out of its home base.
 - **Safe squares:** Your starting square and the star squares (★) are safe. Pieces cannot be captured there.
 - **Capturing:** Landing on an opponent's lone piece sends it back to its yard.
-- **Walls:** If two pieces of the same color share a square, neither can be captured, and opponents cannot pass through... (see note below).
+- **Walls:** If two pieces of the same color share a square, neither can be captured, and opponents cannot pass through.
 - **Extra turn:** You get another roll after rolling a 6, capturing a piece, or moving a piece into the finish.
 - **Three 6s:** Rolling three 6s in a row costs you your turn.
 - **Finishing:** A piece must land on the finish with an exact roll. All four pieces must finish to win.
@@ -62,16 +62,16 @@ Human players always take the first seats, and computer players take the remaini
 
 Everything is in a single file, `ludo.py`, split into classes ordered from simplest to most complex:
 
-| Class            | Responsibility                                                      |
-|------------------|---------------------------------------------------------------------|
-| `Dice`           | Rolls a number from 1 to 6                                          |
-| `Piece`          | One piece: its color, index, and progress along its route           |
-| `Player`         | A human player with four pieces                                     |
-| `ComputerPlayer` | Inherits from `Player` and picks moves using a simple scoring system |
+| Class            | Responsibility                                                                     |
+|------------------|------------------------------------------------------------------------------------|
+| `Dice`           | Rolls a number from 1 to 6                                                         |
+| `Piece`          | One piece: its color, index, and progress along its route                          |
+| `Player`         | A human player with four pieces                                                    |
+| `ComputerPlayer` | Inherits from `Player` and picks moves using a simple scoring system               |
 | `Board`          | Static board data: the path, start and safe squares, home columns, and coordinates |
-| `GameRules`      | Movement legality, captures, walls, and extra-turn checks           |
-| `LudoGame`       | Turn order, dice handling, win detection, and game state (no drawing) |
-| `LudoGUI`        | All `tkinter` drawing, input handling, and animation                |
+| `GameRules`      | Movement legality, captures, walls, and extra-turn checks                          |
+| `LudoGame`       | Turn order, dice handling, win detection, and game state (no drawing)              |
+| `LudoGUI`        | All `tkinter` drawing, input handling, and animation                               |
 
 The game logic (everything except `LudoGUI`) does not import `tkinter`, so it can be read, tested, or reused independently of the interface.
 
@@ -79,12 +79,12 @@ The game logic (everything except `LudoGUI`) does not import `tkinter`, so it ca
 
 Each piece's `progress` value tracks where it is:
 
-| Value    | Meaning                          |
-|----------|----------------------------------|
-| `-1`     | In the yard (home base)          |
-| `0 – 50` | On the main 51-step track        |
-| `51 – 55`| In the final colored lane        |
-| `56`     | Finished                         |
+| Value     | Meaning                   |
+|-----------|---------------------------|
+| `-1`      | In the yard (home base)   |
+| `0 – 50`  | On the main 51-step track |
+| `51 – 55` | In the final colored lane |
+| `56`      | Finished                  |
 
 ## Computer Player Strategy
 
@@ -103,3 +103,13 @@ This is a simple heuristic, not a search-based AI.
 - The computer does not consider threats from opponents when choosing moves.
 - Players are not named; they are identified only by color.
 - Moves are made by mouse only; there is no keyboard control.
+
+## Team
+
+1. Assem Karam
+2. Seif Eldin Ahmed
+3. Maria Atef
+4. Merna Hany
+5. Yousef Hussein
+6. Amira Saad
+7. Menna Gomma
